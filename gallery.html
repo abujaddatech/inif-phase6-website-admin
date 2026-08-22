@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery | Al-Imamu Nafi’i Academy</title><link rel="stylesheet" href="assets/styles.css"><script src="assets/api.js"></script></head><body><a class="skip-link" href="#main-content">Skip to main content</a><header class="header" id="home">
+  <a class="brand" href="index.html"><img src="assets/images/badge.png" alt="Al-Imamu Nafi'i Academy badge"><div><strong>AL-IMAMU NAFI’I</strong><b>ACADEMY GOMBE</b><small>For Qur'anic Memorization & Islamic Studies</small><em>مدرسة الإمام نافع لتحفيظ القرآن الكريم والدراسات الإسلامية</em></div></a>
+  <button class="menu" aria-label="Open menu">☰</button>
+  <nav><a class="active" href="index.html">Home</a><a href="about.html">About Us</a><a href="programs.html">Programs</a><a href="admissions.html">Admissions</a><a href="gallery.html">Gallery</a><a href="index.html#news">News</a><a href="contact.html">Contact</a><a href="search.html">Search</a><a class="portal" href="portal.html">🔐 Portal Login</a></nav>
+</header><main>
+<section class="gallery-hero"><div class="container"><div class="eyebrow">SCHOOL GALLERY</div><h1>Moments from life at Imam Nafi’i.</h1><p>Explore authentic photographs from the academy, students, learning activities and school events.</p></div></section>
+<section class="section"><div class="container"><div class="section-head"><div class="eyebrow">OUR COMMUNITY</div><h2>School life in pictures</h2><p>Captions, dates and relevant information can accompany every image.</p></div>
+<div class="gallery-filter"><button class="active" data-filter="all">All</button><button data-filter="campus">Campus</button><button data-filter="students">Students</button><button data-filter="learning">Learning</button></div>
+<div id="galleryGrid" class="gallery-grid-page"></div>
+<div class="gallery-admin-note"><strong>Admin-ready gallery:</strong> in the management system, authorized administrators will be able to upload a new image, add a caption, date, category and description, edit the information, or remove an image. Only published images will appear on the public gallery.</div>
+</div></section></main><footer><div class="footer-main"><div class="footer-brand"><img src="assets/images/badge.png" alt="Badge"><div><b>AL-IMAMU NAFI’I ACADEMY</b><span>Qur'anic Memorization & Islamic Studies</span></div></div><div><h4>Quick Links</h4><a href="about.html">About Us</a><a href="programs.html">Programs</a><a href="admissions.html">Admissions</a><a href="gallery.html">Gallery</a></div><div><h4>Portal</h4><a href="portal.html">Portal Login</a><a href="index.html#news">Announcements</a><a href="contact.html">Contact</a><a href="search.html">Search</a><a href="https://www.tiktok.com/@al_imam_nafii_gombe" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/profile.php?id=61565445170735" target="_blank" rel="noopener">Facebook</a></div><div>
+  <h4>Contact</h4>
+  <span>Jekadafari, Gombe State</span>
+  <span>+234 806 123 4567</span>
+  <a href="mailto:foundation.inif@gmail.com">foundation.inif@gmail.com</a>
+  <div class="footer-socials">
+    <a href="https://www.tiktok.com/@al_imam_nafii_gombe" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.facebook.com/profile.php?id=61565445170735" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</div></div><div class="copyright">© 2026 Al-Imamu Nafi’i Academy Gombe. All rights reserved. <span>Designed for Knowledge & Deen.</span></div></footer>
+<script>
+const fallbackGallery=[
+ {cat:'campus',image:'assets/images/school.jpg',title:'Our school environment',date:'2026',text:'A view of Al-Imamu Nafi’i Academy and its learning environment.'},
+ {cat:'students',image:'assets/images/students-secondary.png',title:'Our students',date:'2026',text:'Students learning and growing together in the academy community.'},
+ {cat:'students',image:'assets/images/students-young.png',title:'Young learners',date:'2026',text:'Moments from the early learning community.'},
+ {cat:'learning',image:'assets/images/students-secondary.png',title:'Qur’an-centred learning',date:'2026',text:'A glimpse of the academy’s Qur’anic and educational identity.'}
+];
+function getGallery(){try{const d=JSON.parse(localStorage.getItem('inifAdminDemo')||'null');if(d?.gallery?.length){return d.gallery.filter(g=>g.status==='published').map(g=>({cat:(g.type||'community').toLowerCase(),image:g.image||'assets/images/school.jpg',title:g.title,date:g.date||'2026',text:g.caption||''}));}}catch(e){}return fallbackGallery;}
+const grid=document.getElementById('galleryGrid');
+function render(filter='all'){const items=getGallery();grid.innerHTML=items.filter(x=>filter==='all'||x.cat===filter).map(x=>`<figure class="gallery-item"><img src="${x.image}" alt="${x.title}" onerror="this.src='assets/images/school.jpg'"><figcaption class="gallery-caption"><h3>${x.title}</h3><p>${x.text}</p><div class="gallery-meta">${x.date} • ${x.cat.toUpperCase()}</div></figcaption></figure>`).join('')||'<div class="empty-gallery">No published gallery items are available yet.</div>'}
+render();document.querySelectorAll('.gallery-filter button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.gallery-filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(btn.dataset.filter)}));
+</script><script id="INIF_API_GALLERY">fetch('/api/public/content').then(r=>r.json()).then(d=>{window.__serverGallery=d.gallery||[];renderServerGallery(document.querySelector('.gallery-filter button.active')?.dataset.filter||'all')}).catch(()=>{});function renderServerGallery(filter){const items=window.__serverGallery||[];const grid=document.getElementById('galleryGrid');grid.innerHTML=items.filter(x=>filter==='all'||String(x.type||'community').toLowerCase()===filter).map(x=>`<figure class="gallery-item"><img src="${x.image||'assets/images/school.jpg'}" alt="${x.title||''}"><figcaption class="gallery-caption"><h3>${x.title||''}</h3><p>${x.caption||''}</p><div class="gallery-meta">${x.date||''} • ${String(x.type||'community').toUpperCase()}</div></figcaption></figure>`).join('')||'<div class="empty-gallery">No published gallery items are available yet.</div>'}</script></body></html>

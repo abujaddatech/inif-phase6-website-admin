@@ -1,0 +1,8 @@
+{
+  "name": "inif-phase6-website-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Al-Imamu Nafi’i Academy public website and server-backed admin portal",
+  "scripts": {"start":"node server.js"},
+  "engines": {"node": ">=18"}
+}

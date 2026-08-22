@@ -1,0 +1,66 @@
+{
+  "project": "INIF Public Website + Admin Portal",
+  "phase": "Phase 6",
+  "status": "PASS_WITH_FIXES_APPLIED",
+  "tested_at": "2026-08-22",
+  "server_test_port": 18080,
+  "public_routes": {
+    "/": 200,
+    "/about.html": 200,
+    "/programs.html": 200,
+    "/admissions.html": 200,
+    "/gallery.html": 200,
+    "/announcements.html": 200,
+    "/contact.html": 200,
+    "/search.html": 200,
+    "/portal.html": 200,
+    "/not-found": 404
+  },
+  "api": {
+    "health": 200,
+    "public_content": 200,
+    "public_whatsapp": 200,
+    "admin_data_authenticated": 200,
+    "activity": 200,
+    "backup_status": 200
+  },
+  "authentication": {
+    "invalid_login": 401,
+    "valid_login": 200,
+    "logout_without_csrf": 403,
+    "logout_with_csrf": 200,
+    "protected_after_logout": 401,
+    "production_default_password_blocked": true,
+    "production_env_password_login": 200,
+    "production_session_cookie_secure": true
+  },
+  "content_flow": {
+    "draft_hidden_from_public": true,
+    "published_visible_on_public_api": true,
+    "delete_revert": true
+  },
+  "infrastructure": {
+    "manual_backup": 200,
+    "brotli_compression": true,
+    "etag_304": true,
+    "sensitive_files_blocked": true,
+    "custom_404_http_status": 404
+  },
+  "accessibility_static_checks": {
+    "html_lang_present": true,
+    "images_missing_alt": 0,
+    "skip_links_present": true
+  },
+  "fixes_applied": [
+    "Custom 404 now returns HTTP 404 instead of HTTP 200.",
+    "Sensitive server/data/config files are blocked from static serving, including traversal attempts.",
+    "Production deployments require a non-default ADMIN_PASSWORD.",
+    "Production ADMIN_PASSWORD synchronizes the initial super-admin password.",
+    "Admin logout now requires CSRF protection.",
+    "Backup retention now removes associated content/user files with expired manifests.",
+    "Public announcement archive now uses the server API as its source of truth.",
+    "Public search now queries server-side published content instead of relying on demo localStorage.",
+    "Added loading-state styling and resilient public archive rendering."
+  ],
+  "note": "End-to-end tests were run against an isolated Node server. Test data was reverted before packaging."
+}

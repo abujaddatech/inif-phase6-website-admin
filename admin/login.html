@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login | Al-Imamu Nafi’i Academy</title><link rel="stylesheet" href="admin.css"><style>
+body{min-height:100vh;background:linear-gradient(135deg,#073f2c,#0a563c);display:grid;place-items:center}.login{width:min(440px,92vw);background:#fff;border-radius:24px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.2)}.login-brand{display:flex;align-items:center;gap:14px;margin-bottom:25px}.login-brand img{width:64px;height:64px;object-fit:contain}.login-brand b{display:block;color:#0a563c;font-size:18px}.login-brand span{font-size:12px;color:#7a827d;letter-spacing:.08em}.login h1{margin:0 0 8px;color:#15382c}.login p{color:#69756e;line-height:1.6}.login label{display:block;font-weight:700;color:#345046;margin:18px 0 7px}.login input{width:100%;padding:14px;border:1px solid #dce4dd;border-radius:12px;box-sizing:border-box;font:inherit}.login button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;background:#0a563c;color:#fff;font-weight:800;cursor:pointer}.error{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#fff0f0;color:#9b3131}.toast{position:fixed;top:22px;right:22px;max-width:min(380px,calc(100vw - 44px));padding:14px 16px;border-radius:12px;background:#173f31;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.2);font-weight:700;display:none;z-index:50}.toast.show{display:block}.toast.error{background:#9b3131}.login button[disabled]{opacity:.65;cursor:not-allowed}.back{display:inline-block;margin-top:18px;color:#647169;text-decoration:none}
+</style></head><body><div id="toast" class="toast" role="status" aria-live="polite"></div><main class="login"><div class="login-brand"><img src="../assets/images/badge.png" alt="Al-Imamu Nafi’i Academy badge"><div><b>AL-IMAMU NAFI’I ACADEMY</b><span>ADMIN PORTAL</span></div></div><h1>Secure sign in</h1><p>Authorized administrators only. Your session is protected by server-side authentication.</p><form id="login"><label for="username">Username</label><input id="username" type="text" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Sign in securely</button><div class="error" id="error"></div></form><a class="back" href="../index.html">← Back to public website</a></main><script>
+const form=document.getElementById('login');
+const usernameInput=document.getElementById('username');
+const passwordInput=document.getElementById('password');
+const err=document.getElementById('error');
+const toast=document.getElementById('toast');
+const button=form.querySelector('button');
+let toastTimer;
+function showToast(message,type='success'){toast.textContent=message;toast.className='toast show'+(type==='error'?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.className='toast',3200);}
+function showError(message){err.textContent=message;err.style.display='block';showToast(message,'error');}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ err.style.display='none';
+ const username=usernameInput.value.trim();
+ const password=passwordInput.value;
+ if(!username||!password){showError('Please enter both your username and password.');return;}
+ button.disabled=true;button.textContent='Signing in…';
+ try{
+   const r=await fetch('../api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({username,password})});
+   let j={};
+   try{j=await r.json();}catch(_){}
+   if(!r.ok){
+     if(r.status===429) throw new Error(j.error||'Too many login attempts. Please try again later.');
+     if(r.status===401) throw new Error('Username or password is incorrect. Please try again.');
+     throw new Error(j.error||'Unable to sign in right now. Please try again.');
+   }
+   showToast('Login successful. Opening Admin Portal…');
+   setTimeout(()=>{window.location.replace('index.html');},550);
+ }catch(x){
+   const networkFailure = x instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(x.message||''));
+   showError(networkFailure
+     ? 'Admin server is not reachable. Please run/deploy the Node.js server before signing in.'
+     : (x.message||'A connection error occurred. Please try again.'));
+ }finally{
+   button.disabled=false;button.textContent='Sign in securely';
+ }
+});
+</script></body></html>
